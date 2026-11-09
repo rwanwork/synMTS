@@ -14,7 +14,7 @@ This repository, **synMTS**, consists of four [Snakemake-based](https://snakemak
 
 The software in this repository supports the following manuscript:
 
-    K. Gombeau, R. Wan, J. S. James, D. Tribouillard-Tanvier, and Y. Cai. "TargetMITO: A rule-based model for generating functional synthetic mitochondrial targeting sequences in yeast", 2026 (To appear).
+    K. Gombeau, R. Wan, J. S. James, D. Tribouillard-Tanvier, and Y. Cai. "TargetMITO: A rule-based model for generating functional synthetic mitochondrial targeting sequences in yeast", Nucleic Acids Research, 54(19), 2026
 
 which was published in preliminary form as:
 
