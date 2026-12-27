@@ -44,8 +44,8 @@ validate (gproteins_panda, schema="config/group-proteins.schema.yml")
 wildcard_constraints:
   method = "\\d+",
   replicate = "\\d+",
-  greps = "A|B",
-  gproteins = "X|Y",
+  greps = "A",
+  gproteins = "X",
   window = "any|10|18|30"
 
 

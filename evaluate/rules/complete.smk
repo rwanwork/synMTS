@@ -110,8 +110,8 @@ rule Complete_All:
     input_fn1 = PROGRESS_OUTPUT_DIR + "/evaluate/{greps}_{gproteins}_deepmito.done",
     input_fn2 = PROGRESS_OUTPUT_DIR + "/evaluate/{greps}_{gproteins}_mitofates.done",
     input_fn3 = PROGRESS_OUTPUT_DIR + "/evaluate/{greps}_{gproteins}_both.done",
-    input_fn4 = OUTPUT_DIR + "/evaluate/{greps}/{gproteins}/04_mitofates_combine_subrk/mitofates.tsv",
-    input_fn5 = MANUSCRIPT_OUTPUT_DIR + "/evaluate.{greps}_{gproteins}"
+    input_fn4 = OUTPUT_DIR + "/evaluate/{greps}/{gproteins}/04_mitofates_combine_subrk/mitofates.tsv"
+#    input_fn5 = MANUSCRIPT_OUTPUT_DIR + "/evaluate.{greps}_{gproteins}"
   output:
     output_fn1 = PROGRESS_OUTPUT_DIR + "/evaluate/{greps}_{gproteins}_all.done"
   shell:

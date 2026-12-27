@@ -18,7 +18,7 @@
 # with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
-cd Output/
+cd ../Output/
 
 rm -f -r evaluate/ select/ statistics/ Progress/ Manuscript/
 rm -f -r generate/?/02*

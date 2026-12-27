@@ -46,9 +46,9 @@ rule Complete_MTS:
 rule Complete_All:
   input:
     input_fn1 = PROGRESS_OUTPUT_DIR + "/select/real_mts.done",
-    input_fn2 = PROGRESS_OUTPUT_DIR + "/select/{greps}_{protein}_mts.done",
-    input_fn3 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}",
-    input_fn4 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}_{protein}"
+    input_fn2 = PROGRESS_OUTPUT_DIR + "/select/{greps}_{protein}_mts.done"
+#    input_fn3 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}",
+#    input_fn4 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}_{protein}"
   output:
     output_fn1 = PROGRESS_OUTPUT_DIR + "/select/{greps}_{protein}.done"
   shell:

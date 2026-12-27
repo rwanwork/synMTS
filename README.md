@@ -187,39 +187,14 @@ You can verify that the FASTA sequences that you have obtained matched what we h
 If no output is produced, then the MD5 message digest matched for all of the files.
 
 
-### Downloading the web server results
+Web server results
+------------------
 
-Both the MitoFates and DeepMito web servers assign a unique identifier for the data that you submit.  This "job ID" can be used to download the data file for use by this workflow.
+Both the DeepMito and MitoFates web servers assign a unique identifier for the data that you submit.  This "job ID" can be used to download the data file for use by this workflow.  These unique identifiers can be placed in tab-separated files and then downloaded into the appropriate directories in `Common/Input/`.
 
-
-#### MitoFates
-
-For a job ID "XXX", the data file can be downloaded with this `wget` command and saved into `XXX.tsv`:
-
-`wget https://mitf.cbrc.pj.aist.go.jp/MitoFates/cgi-bin/download.cgi?jobId=XXX\&file=result -O XXX.tsv`
-
+### Format of the data tables
 
 #### DeepMito
-
-For a job ID "XXX", the data file can be downloaded with this `wget` command and saved into `XXX.json`:
-
-`wget https://busca.biocomp.unibo.it/deepmito/XXX/getjson/ -O XXX.json`
-
-
-Format of the data tables
--------------------------
-
-### MitoFates
-
-The tab-separated file `Common/config/mitofates.tsv` should have a column header as the first row, with the following 4 fields:
-
-* ID -- Unique identifier for each row
-* Replicate -- Replicate number
-* Protein -- Name of the passenger protein appended on
-* MitoFates -- Unique identifier for the run
-
-
-### DeepMito
 
 The tab-separated file `Common/config/deepmito.tsv` should have a column header as the first row, with the following 5 fields:
 
@@ -228,6 +203,94 @@ The tab-separated file `Common/config/deepmito.tsv` should have a column header 
 * Method -- Method used (1 -- 9)
 * Protein -- Name of the passenger protein appended on
 * DeepMito -- Unique identifier for the run
+
+#### MitoFates
+
+The tab-separated files `Common/config/mitofates.tsv` and `Common/config/mitofates-sub_r_k.tsv` should have a column header as the first row, with the following 4 fields:
+
+* ID -- Unique identifier for each row
+* Replicate -- Replicate number
+* Protein -- Name of the passenger protein appended on
+* MitoFates -- Unique identifier for the run
+
+
+### Download the results
+
+#### DeepMito
+
+For a job ID "XXX", the data file can be downloaded with this `wget` command and saved into `XXX.json`:
+
+`wget https://busca.biocomp.unibo.it/deepmito/XXX/getjson/ -O XXX.json`
+
+Alternatively, if the above data tables for DeepMito is complete, within the `Common/Bash/` directory, execute this script:  `./download-deepmito.sh`.
+
+
+#### MitoFates
+
+For a job ID "XXX", the data file can be downloaded with this `wget` command and saved into `XXX.tsv`:
+
+`wget https://mitf.cbrc.pj.aist.go.jp/MitoFates/cgi-bin/download.cgi?jobId=XXX\&file=result -O XXX.tsv`
+
+Alternatively, if the above data tables for MitoFates is complete, within the `Common/Bash/` directory, execute these two scripts:  `./download-mitofates.sh` and `./download-mitofates-sub_r_k.sh`.
+
+
+Manuscript figures
+------------------
+
+The figures used in the manuscript are scattered throughout the 4 workflows.  If you would like all of the tables and figures placed into a directory, then make the following changes **before** running the workflow.
+
+The tables and figures will be placed in the directory specified by the variable "MANUSCRIPT_OUTPUT_DIR" within the `Common/config/global-vars.smk` file.
+
+
+### evaluate workflow
+
+At the end of `evaluate/rules/complete.smk`, there are these two lines of code within the "Complete_All" rule:
+
+```
+    input_fn4 = OUTPUT_DIR + "/evaluate/{greps}/{gproteins}/04_mitofates_combine_subrk/mitofates.tsv"
+#    input_fn5 = MANUSCRIPT_OUTPUT_DIR + "/evaluate.{greps}_{gproteins}"
+```
+
+Add a comma to the end of the first line and uncomment out the second line, so that it looks like this:
+
+```
+    input_fn4 = OUTPUT_DIR + "/evaluate/{greps}/{gproteins}/04_mitofates_combine_subrk/mitofates.tsv",
+    input_fn5 = MANUSCRIPT_OUTPUT_DIR + "/evaluate.{greps}_{gproteins}"
+```
+
+
+### statistics workflow
+
+Within `statistics/rules/complete.smk`, there is a Python function called "ExpandAllFiles".  These four lines have been commented out:
+
+```
+#        d = [MANUSCRIPT_OUTPUT_DIR + "/statistics.{r}".format (r=curr_greps)]
+#        results.extend (d)
+
+#        d = [MANUSCRIPT_OUTPUT_DIR + "/statistics.{r}_{g}_{w}".format (r=curr_greps, g=curr_gproteins, w=curr_window)]
+#        results.extend (d)
+```
+
+Uncomment these lines by removing the "#" characters, while making sure that these lines align with the lines immediately above them.
+
+
+### select workflow
+
+Within `select/rules/complete.smk`, there are these three lines of code within the "Complete_All" rule:
+
+```
+    input_fn2 = PROGRESS_OUTPUT_DIR + "/select/{greps}_{protein}_mts.done"
+#    input_fn3 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}",
+#    input_fn4 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}_{protein}"
+```
+
+Add a comma to the end of the first line and uncomment out the other two lines, so that it looks like this:
+
+```
+    input_fn2 = PROGRESS_OUTPUT_DIR + "/select/{greps}_{protein}_mts.done",
+    input_fn3 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}",
+    input_fn4 = MANUSCRIPT_OUTPUT_DIR + "/select.{greps}_{protein}"
+```
 
 
 Starting a new data set

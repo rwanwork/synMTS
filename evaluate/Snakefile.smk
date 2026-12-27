@@ -61,8 +61,8 @@ wildcard_constraints:
   method = "\\d+",
   protein = "atp8|atp9|cox2|hac1|mmf1",
   replicate = "\\d+",
-  greps = "A|B",
-  gproteins = "X|Y"
+  greps = "A",
+  gproteins = "X"
 
 
 ##################################

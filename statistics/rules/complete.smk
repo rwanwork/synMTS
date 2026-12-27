@@ -79,14 +79,11 @@ def ExpandAllFiles (wc):
         d = [OUTPUT_DIR + "/statistics/{r}/{g}/{w}/09_hmoment_mitofates_graphs/all.proteins".format (r=curr_greps, g=curr_gproteins, w=curr_window)]
         results.extend (d)
 
-        d = [MANUSCRIPT_OUTPUT_DIR + "/statistics.{r}".format (r=curr_greps)]
-        results.extend (d)
+#        d = [MANUSCRIPT_OUTPUT_DIR + "/statistics.{r}".format (r=curr_greps)]
+#        results.extend (d)
 
-        d = [MANUSCRIPT_OUTPUT_DIR + "/statistics.{r}_{g}_{w}".format (r=curr_greps, g=curr_gproteins, w=curr_window)]
-        results.extend (d)
-
-#  d = [OUTPUT_DIR + "/statistics/{r}/{p}/NA/07_mitofates_combine/mitofates.tsv".format (r=curr_greps, p=curr_gproteins)]
-#  results.extend (d)
+#        d = [MANUSCRIPT_OUTPUT_DIR + "/statistics.{r}_{g}_{w}".format (r=curr_greps, g=curr_gproteins, w=curr_window)]
+#        results.extend (d)
 
   print ("ExpandAllFiles:\t", results, file=sys.stderr)
   print ("ExpandAllFiles:\t", len (results), file=sys.stderr)
