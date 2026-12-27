@@ -27,9 +27,7 @@ def Expand_DeepMito_Protein (wc):
   ##  Gather the outputs from Rename_Protein
   for protein in config["protein"]["sequences"]:
     for method in config["generate"]["methods"]:
-      curr_result = [OUTPUT_DIR + "/generate/{r}/05_deepmito_halve/{m}/{p}-A.fasta".format (r=wc.replicate, m=method, p=protein)]
-      all_results.extend (curr_result)
-      curr_result = [OUTPUT_DIR + "/generate/{r}/05_deepmito_halve/{m}/{p}-B.fasta".format (r=wc.replicate, m=method, p=protein)]
+      curr_result = [OUTPUT_DIR + "/generate/{r}/05_deepmito/{m}/{p}.fasta".format (r=wc.replicate, m=method, p=protein)]
       all_results.extend (curr_result)
 
   print ("Expand_DeepMito_Protein:\t", all_results, file=sys.stderr)
@@ -49,21 +47,6 @@ rule Copy_DeepMito:
   shell:
     """
     cp {input.input_fn1} {output.output_fn1}
-    """
-
-
-rule Halve_DeepMito:
-  input:
-    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/05_deepmito/{curr}/{protein}.fasta"
-  output:
-    output_fn1 = OUTPUT_DIR + "/generate/{replicate}/05_deepmito_halve/{curr}/{protein}-A.fasta",
-    output_fn2 = OUTPUT_DIR + "/generate/{replicate}/05_deepmito_halve/{curr}/{protein}-B.fasta"
-  params:
-    number = lambda wildcards: config["generate"]["number"]
-  shell:
-    """
-    head -n {params.number} {input.input_fn1} >{output.output_fn1}
-    tail -n {params.number} {input.input_fn1} >{output.output_fn2}
     """
 
 
