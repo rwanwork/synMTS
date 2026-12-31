@@ -21,28 +21,11 @@
 ##  Functions
 ########################################
 
-def Expand_MitoFates (wc):
-  all_results = []
-
-  for curr_seq in config["protein"]["sequences"]:
-    #print ("XXX\t" + curr_seq + "\n", file=sys.stderr)
-    curr_result = [OUTPUT_DIR + "/generate/{r}/05_mitofates/all/{curr}.fasta".format (r=wc.replicate, curr=curr_seq)]
-    all_results.extend (curr_result)
-    curr_result = [OUTPUT_DIR + "/generate/{r}/05_sub_r_k_mitofates/all/{curr}.fasta".format (r=wc.replicate, curr=curr_seq)]
-    all_results.extend (curr_result)
-
-  print ("Expand_MitoFates:\t", all_results, file=sys.stderr)
-
-  return all_results
-
-
 def Expand_MitoFates_DeepMito (wc):
   all_results = []
 
-  for method in config["generate"]["methods"]:
-    #print ("XXX\t" + method + "\n", file=sys.stderr)
-    curr_result = [OUTPUT_DIR + "/generate/{r}/06_all_proteins/{m}/all_proteins.done".format (m=method, r=wc.replicate)]
-    all_results.extend (curr_result)
+  curr_result = [OUTPUT_DIR + "/generate/{r}/07_mitofates_script/all/run-mitofates.sh".format (r=wc.replicate)]
+  all_results.extend (curr_result)
 
   curr_result = [OUTPUT_DIR + "/generate/{r}/02_rename_mts_all/all.tsv".format (r=wc.replicate)]
   all_results.extend (curr_result)
@@ -58,16 +41,6 @@ def Expand_MitoFates_DeepMito (wc):
 ########################################
 ##  Completion rules
 ########################################
-
-rule Complete_MitoFates:
-  input:
-    Expand_MitoFates
-  output:
-    output_fn1 = OUTPUT_DIR + "/generate/{replicate}/06_all_proteins/{method}/all_proteins.done"
-  shell:
-    """
-    touch {output.output_fn1}
-    """
 
 
 rule Complete_MitoFates_DeepMito:

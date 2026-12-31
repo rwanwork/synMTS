@@ -46,6 +46,21 @@ def Expand_Sub_R_K_Methods_MitoFates (wc):
   return all_results
 
 
+def Expand_MitoFates_Commands (wc):
+  all_results = []
+
+  for curr_seq in config["protein"]["sequences"]:
+    #print ("XXX\t" + curr_seq + "\n", file=sys.stderr)
+    curr_result = [OUTPUT_DIR + "/generate/{r}/06_mitofates_cmd/all/{curr}.sh".format (r=wc.replicate, curr=curr_seq)]
+    all_results.extend (curr_result)
+    curr_result = [OUTPUT_DIR + "/generate/{r}/06_sub_r_k_mitofates_cmd/all/{curr}.sh".format (r=wc.replicate, curr=curr_seq)]
+    all_results.extend (curr_result)
+
+  print ("Expand_MitoFates_Commands:\t", all_results, file=sys.stderr)
+
+  return all_results
+
+
 ########################################
 ##  Merge across all methods for MitoFates
 ########################################
@@ -71,4 +86,58 @@ rule Substitute_R_K_Merge_MitoFates:
     cat {input} >{output.output_fn1}
     """
 
+
+########################################
+##  Create local script to run MitoFates
+########################################
+
+rule MitoFates_Command:
+  input:
+    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/05_mitofates/all/{protein}.fasta"
+  output:
+    output_fn1 = OUTPUT_DIR + "/generate/{replicate}/06_mitofates_cmd/all/{protein}.sh"
+  params:
+    replicate = "{replicate}",
+    protein = "{protein}"
+  run:
+    import os
+
+    os.makedirs (f"{INPUT_DIR}/mitofates/", exist_ok=True)
+
+    with open (output[0], "w") as outfp:
+      outfp.write (f"{PERL_SOFTWARE} {MITOFATES_SOFTWARE} {input[0]} fungi >{INPUT_DIR}/mitofates/{params.protein}_{params.replicate}.tsv 2>{INPUT_DIR}/mitofates/{params.protein}_{params.replicate}.log\n")
+
+
+rule Substitute_R_K_MitoFates_Command:
+  input:
+    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/05_sub_r_k_mitofates/all/{protein}.fasta"
+  output:
+    output_fn1 = OUTPUT_DIR + "/generate/{replicate}/06_sub_r_k_mitofates_cmd/all/{protein}.sh"
+  params:
+    replicate = "{replicate}",
+    protein = "{protein}"
+  run:
+    import os
+
+    os.makedirs (f"{INPUT_DIR}/mitofates_subrk/", exist_ok=True)
+
+    with open (output[0], "w") as outfp:
+      outfp.write (f"{PERL_SOFTWARE} {MITOFATES_SOFTWARE} {input[0]} fungi >{INPUT_DIR}/mitofates_subrk/{params.protein}_{params.replicate}.tsv 2>{INPUT_DIR}/mitofates_subrk/{params.protein}_{params.replicate}.log\n")
+
+
+########################################
+##  Combine all of the shell commands
+########################################
+
+rule Create_MitoFates_Script:
+  input:
+    Expand_MitoFates_Commands
+  output:  OUTPUT_DIR + "/generate/{replicate}/07_mitofates_script/all/run-mitofates.sh"
+  run:
+    with open (output[0], "w") as outfp:
+      outfp.write ("#!/bin/bash\n\n")
+      for f in input:
+        with open (f, "r") as infp:
+          for line in infp:
+            outfp.write (line)
 

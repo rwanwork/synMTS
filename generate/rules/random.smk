@@ -19,7 +19,8 @@
 
 rule Random_MTS:
   input:
-    input_fn1 = AAPROP_FILE
+    input_fn1 = AAPROP_FILE,
+    input_fn2 = {MITOFATES_SOFTWARE}
   output:
     output_fn1 = OUTPUT_DIR + "/generate/{replicate}/01_random/{method}/mts.fasta"
   log:
