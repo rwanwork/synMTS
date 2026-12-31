@@ -40,26 +40,6 @@ def Lookup_DeepMito_ID (wc):
   return results
 
 
-def Lookup_DeepMito_Halved_ID (wc):
-  results = []
-
-  for deepmito_halved_row in deepmito_halved_panda.itertuples (index = False):
-    curr_replicate = str (deepmito_halved_row.Replicate)  ##  Convert integer to string in order to compare correctly
-    curr_method = str (deepmito_halved_row.Method)  ##  Convert integer to string in order to compare correctly
-    curr_protein = deepmito_halved_row.Protein
-    curr_deepmito_id = deepmito_halved_row.DeepMito
-    curr_side = deepmito_halved_row.Side
-
-    if wc.replicate == str (curr_replicate) and wc.method == str (curr_method) and wc.protein == str (curr_protein) and wc.side == str (curr_side):
-      d = [INPUT_DIR + "/deepmito/{i}.json".format (i=curr_deepmito_id)]
-      results.extend (d)
-      continue  ##  There should be only one entry
-
-  print ("Lookup_DeepMito_Halved_ID:\t", results, file=sys.stderr)
-
-  return results
-
-
 def Lookup_MitoFates_ID (wc):
   results = []
 
@@ -105,17 +85,6 @@ rule Copy_DeepMito:
     Lookup_DeepMito_ID
   output:
     output_fn1 = OUTPUT_DIR + "/evaluate/main/01_deepmito_copy/{method}_{protein}_{replicate}.json"
-  shell:
-    """
-    cp {input[0]} {output.output_fn1}
-    """
-
-
-rule Copy_DeepMito_Halved:
-  input:
-    Lookup_DeepMito_Halved_ID
-  output:
-    output_fn1 = OUTPUT_DIR + "/evaluate/main/01_deepmito_copy_halved/{method}_{protein}_{replicate}_{side}.json"
   shell:
     """
     cp {input[0]} {output.output_fn1}

@@ -21,7 +21,7 @@
 ##  Define local functions
 ##################################
 
-##  Determine whether the source of this file is in deepmito.tsv or deepmito-halved.tsv
+##  Determine the source of this file in deepmito.tsv
 def Determine_DeepMito_Source (wc):
   results = []
 
@@ -35,18 +35,6 @@ def Determine_DeepMito_Source (wc):
     if wc.replicate == str (curr_replicate) and wc.method == str (curr_method) and wc.protein == str (curr_protein):
       d = [OUTPUT_DIR + "/evaluate/main/02_deepmito_parse/{m}_{p}_{r}.tsv".format (m=curr_method, p=curr_protein, r=curr_replicate)]
       results.extend (d)
-
-  ##  Search in deepmito-halved.tsv for the record
-  for deepmito_halved_row in deepmito_halved_panda.itertuples (index = False):
-    curr_replicate = str (deepmito_halved_row.Replicate)  ##  Convert integer to string in order to compare correctly
-    curr_method = str (deepmito_halved_row.Method)  ##  Convert integer to string in order to compare correctly
-    curr_protein = deepmito_halved_row.Protein
-    curr_deepmito_id = deepmito_halved_row.DeepMito
-
-    if wc.replicate == str (curr_replicate) and wc.method == str (curr_method) and wc.protein == str (curr_protein):
-      d = [OUTPUT_DIR + "/evaluate/main/02_deepmito_parse_halved_merged/{m}_{p}_{r}.tsv".format (m=curr_method, p=curr_protein, r=curr_replicate)]
-      results.extend (d)
-      break  ##  We only need the first one of the pair
 
   print ("Determine_DeepMito_Source:\t", results, file=sys.stderr)
 

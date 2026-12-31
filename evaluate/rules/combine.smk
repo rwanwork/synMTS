@@ -45,17 +45,6 @@ def ExpandDeepMito (wc):
               d = [OUTPUT_DIR + "/evaluate/main/04_deepmito_rename/{m}_{p}_{r}.tsv".format (m=curr_method, p=curr_protein, r=curr_replicate)]
               results.extend (d)
 
-          ##  Search in deepmito-halved.tsv for the record; only take it once so match on "A" as well
-          for deepmito_halved_row in deepmito_halved_panda.itertuples (index = False):
-            curr_replicate = str (deepmito_halved_row.Replicate)  ##  Convert integer to string in order to compare correctly
-            curr_method = str (deepmito_halved_row.Method)  ##  Convert integer to string in order to compare correctly
-            curr_protein = deepmito_halved_row.Protein
-            curr_side = deepmito_halved_row.Side
-
-            if curr_replicate == this_replicate and curr_protein == this_protein and curr_side == "A":
-              d = [OUTPUT_DIR + "/evaluate/main/04_deepmito_rename/{m}_{p}_{r}.tsv".format (m=curr_method, p=curr_protein, r=curr_replicate)]
-              results.extend (d)
-
   print ("ExpandDeepMito:\t", results, file=sys.stderr)
   print ("ExpandDeepMito:\t", len (results), file=sys.stderr)
 
