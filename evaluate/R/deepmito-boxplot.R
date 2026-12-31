@@ -97,9 +97,9 @@ x$Predicted <- as.factor (x$Predicted)
 
 x$Method <- as.factor (x$Method)
 
-##  If other proteins are in x$Protein, then include the next line and comment out the one after
-#x$Protein <- as.factor (x$Protein)
-x$Protein <- factor (x$Protein, levels = c("Cox2p-W56R", "Atp9p", "Atp8p", "Hac1p", "Mmf1p"))
+##  Uncomment out the next line and comment out the line after in order to fix the order of the proteins for the manuscript
+#x$Protein <- factor (x$Protein, levels = c("Cox2p-W56R", "Atp9p", "Atp8p", "Hac1p", "Mmf1p"))
+x$Protein <- as.factor (x$Protein)
 
 x_var <- "Protein"
 y_var <- "Score"
