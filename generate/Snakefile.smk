@@ -55,12 +55,6 @@ include:  "rules/complete.smk"
 
 
 ##################################
-##  Set the shell and the prefix to run before "shell" commands -- activate the conda environment
-shell.executable ("/bin/bash")
-shell.prefix ("source /opt/miniforge3/etc/profile.d/conda.sh; conda activate synmts; ")
-
-
-##################################
 ##  Top-level rule
 rule all:
   input:

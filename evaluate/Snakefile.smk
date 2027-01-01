@@ -34,14 +34,6 @@ deepmito_panda = pd.read_table (config["deepmito"], sep='\t', lineterminator='\n
 deepmito_panda.set_index ("ID", drop=False, inplace=True)
 validate (deepmito_panda, schema="config/deepmito.schema.yml")
 
-mitofates_panda = pd.read_table (config["mitofates"], sep='\t', lineterminator='\n')
-mitofates_panda.set_index ("ID", drop=False, inplace=True)
-validate (mitofates_panda, schema="config/mitofates.schema.yml")
-
-mitofates_subrk_panda = pd.read_table (config["mitofates_subrk"], sep='\t', lineterminator='\n')
-mitofates_subrk_panda.set_index ("ID", drop=False, inplace=True)
-validate (mitofates_subrk_panda, schema="config/mitofates-sub_r_k.schema.yml")
-
 greps_panda = pd.read_table (config["group_reps"], sep='\t', lineterminator='\n')
 greps_panda.set_index ("ID", drop=False, inplace=True)
 validate (greps_panda, schema="config/group-reps.schema.yml")
@@ -82,12 +74,6 @@ include:  "rules/graph-scatterplot.smk"
 include:  "rules/gather-paper.smk"
 
 include:  "rules/complete.smk"
-
-
-##################################
-##  Set the shell and the prefix to run before "shell" commands -- activate the conda environment
-shell.executable ("/bin/bash")
-shell.prefix ("source /opt/miniforge3/etc/profile.d/conda.sh; conda activate synmts; ")
 
 
 ##################################
