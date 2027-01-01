@@ -63,7 +63,10 @@ DEEPMITO_FILE = DATA_DIR + "deepmito.tsv"
 MITOFATES_FILE = DATA_DIR + "mitofates.tsv"
 
 ##  Programs
+PERL_SOFTWARE = "/usr/bin/perl"
+HMOMENT_SOFTWARE = "/usr/bin/hmoment"
 STREME_SOFTWARE = MY_HOMEDIR + "/general/software/meme/bin/streme"
+MITOFATES_SOFTWARE = MY_HOMEDIR + "/general/software/MitoFates/script/MitoFates.pl"
 
 
 #####################################################################
