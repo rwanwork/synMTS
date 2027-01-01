@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright 2026 Raymond Wan (rwan.work@gmail.com)
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
 #   https://github.com/rwanwork/synMTS
 #
 # This file is part of synMTS.
@@ -18,12 +18,13 @@
 # with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+##  This script has to be run in the Common/Bash/ directory since it employs relative paths
 while IFS=$'\t' read -r -a myrecord
 do
+  ##  Ignore the row if the 5th column (0-based) has the word "DeepMito"
   if [ "${myrecord[4]}" = "DeepMito" ]; then
      continue
   else
     wget https://busca.biocomp.unibo.it/deepmito/${myrecord[4]}/getjson/ -O ../Input/deepmito/${myrecord[4]}.json
   fi
 done < ../config/deepmito.tsv
-

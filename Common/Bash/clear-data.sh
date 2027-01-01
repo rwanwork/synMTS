@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright 2026 Raymond Wan (rwan.work@gmail.com)
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
 #   https://github.com/rwanwork/synMTS
 #
 # This file is part of synMTS.
@@ -18,8 +18,10 @@
 # with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+##  This script has to be run in the Common/Bash/ directory since it employs relative paths
 cd ../Output/
 
+##  Remove everything execpt for any randomly generated samples
 rm -f -r evaluate/ select/ statistics/ Progress/ Manuscript/
 rm -f -r generate/?/02*
 rm -f -r generate/?/03*
@@ -28,4 +30,5 @@ rm -f -r generate/?/05*
 rm -f -r generate/?/06*
 rm -f -r generate/?/07*
 
-cd ..
+##  Return to the directory we started in
+cd ../Bash/

@@ -1,17 +1,21 @@
 #!/usr/bin/env perl
-#####################################################################
-##  Access_DeepMito.pm
-##
-##  Raymond Wan
-##    raymond.wan@manchester.ac.uk
-##    rwan.work@gmail.com
-##
-##  Manchester Institute of Biotechnology
-##  University of Manchester
-##  Manchester, UK
-##
-##  Copyright (C) 2024-2026, Raymond Wan, All rights reserved.
-#####################################################################
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
+#   https://github.com/rwanwork/synMTS
+#
+# This file is part of synMTS.
+#
+# synMTS is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published by the
+# Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version.
+#
+# synMTS is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along
+# with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
 ##  Define the namespace
