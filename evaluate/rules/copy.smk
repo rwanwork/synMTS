@@ -40,41 +40,6 @@ def Lookup_DeepMito_ID (wc):
   return results
 
 
-def Lookup_MitoFates_ID (wc):
-  results = []
-
-  for mitofates_row in mitofates_panda.itertuples (index = False):
-    curr_replicate = str (mitofates_row.Replicate)  ##  Convert integer to string in order to compare correctly
-    curr_protein = mitofates_row.Protein
-    curr_mitofates_id = mitofates_row.MitoFates
-
-    if wc.replicate == str (curr_replicate) and wc.protein == str (curr_protein):
-      d = [INPUT_DIR + "/mitofates/{i}.tsv".format (i=curr_mitofates_id)]
-      results.extend (d)
-      continue  ##  There should be only one entry
-
-  print ("Lookup_MitoFates_ID:\t", results, file=sys.stderr)
-
-  return results
-
-
-def Lookup_MitoFates_SubRK_ID (wc):
-  results = []
-
-  for mitofates_subrk_row in mitofates_subrk_panda.itertuples (index = False):
-    curr_replicate = str (mitofates_subrk_row.Replicate)  ##  Convert integer to string in order to compare correctly
-    curr_protein = mitofates_subrk_row.Protein
-    curr_mitofates_id = mitofates_subrk_row.MitoFates
-
-    if wc.replicate == str (curr_replicate) and wc.protein == str (curr_protein):
-      d = [INPUT_DIR + "/mitofates/{i}.tsv".format (i=curr_mitofates_id)]
-      results.extend (d)
-      continue  ##  There should be only one entry
-
-  print ("Lookup_MitoFates_SubRK_ID:\t", results, file=sys.stderr)
-
-  return results
-
 
 ##################################
 ##  Define rules
@@ -93,21 +58,21 @@ rule Copy_DeepMito:
 
 rule Copy_MitoFates:
   input:
-    Lookup_MitoFates_ID
+    input_fn1 = INPUT_DIR + "/mitofates/{protein}_{replicate}.tsv"
   output:
-    output_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy/{protein}_{replicate}.html"
+    output_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy/{protein}_{replicate}.tsv"
   shell:
     """
-    cp {input[0]} {output.output_fn1}
+    cp {input.input_fn1} {output.output_fn1}
     """
 
 
 rule Copy_MitoFates_SubRK:
   input:
-    Lookup_MitoFates_SubRK_ID
+    input_fn1 = INPUT_DIR + "/mitofates_subrk/{protein}_{replicate}.tsv"
   output:
-    output_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy_subrk/{protein}_{replicate}.html"
+    output_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy_subrk/{protein}_{replicate}.tsv"
   shell:
     """
-    cp {input[0]} {output.output_fn1}
+    cp {input.input_fn1} {output.output_fn1}
     """

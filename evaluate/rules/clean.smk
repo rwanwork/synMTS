@@ -18,45 +18,12 @@
 
 
 ##################################
-##  Define local functions
-##################################
-
-##  Determine the source of this file in deepmito.tsv
-def Determine_DeepMito_Source (wc):
-  results = []
-
-  ##  Search in deepmito.tsv for the record
-  for deepmito_row in deepmito_panda.itertuples (index = False):
-    curr_replicate = str (deepmito_row.Replicate)  ##  Convert integer to string in order to compare correctly
-    curr_method = str (deepmito_row.Method)  ##  Convert integer to string in order to compare correctly
-    curr_protein = deepmito_row.Protein
-    curr_deepmito_id = deepmito_row.DeepMito
-
-    if wc.replicate == str (curr_replicate) and wc.method == str (curr_method) and wc.protein == str (curr_protein):
-      d = [OUTPUT_DIR + "/evaluate/main/02_deepmito_parse/{m}_{p}_{r}.tsv".format (m=curr_method, p=curr_protein, r=curr_replicate)]
-      results.extend (d)
-
-  print ("Determine_DeepMito_Source:\t", results, file=sys.stderr)
-
-  ##  There should be only one entry
-  if len (results) != 1:
-    print ("EE\tNumber of samples for DeepMito should be exactly 1.", file=sys.stderr)
-    print ("EE\t  method:", wc.method, file=sys.stderr)
-    print ("EE\t  replicate:", wc.replicate, file=sys.stderr)
-    print ("EE\t  protein:", wc.protein, file=sys.stderr)
-    print ("EE\tNumber of records found:  %u.\n" % len (results), file=sys.stderr)
-    sys.exit ()
-
-  return results
-
-
-##################################
 ##  Define rules
 ##################################
 
 rule Clean_DeepMito:
   input:
-    Determine_DeepMito_Source
+    input_fn1 = OUTPUT_DIR + "/evaluate/main/02_deepmito_parse/{method}_{protein}_{replicate}.tsv"
   output:
     output_fn1 = OUTPUT_DIR + "/evaluate/main/03_deepmito_clean/{method}_{protein}_{replicate}.tsv"
   shell:
@@ -68,7 +35,7 @@ rule Clean_DeepMito:
 
 rule Clean_MitoFates:
   input:
-    input_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy/{protein}_{replicate}.html"
+    input_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy/{protein}_{replicate}.tsv"
   output:
     output_fn1 = OUTPUT_DIR + "/evaluate/main/03_mitofates_clean/{protein}_{replicate}.tsv"
   log:
@@ -81,7 +48,7 @@ rule Clean_MitoFates:
 
 rule Clean_MitoFates_SubRK:
   input:
-    input_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy_subrk/{protein}_{replicate}.html"
+    input_fn1 = OUTPUT_DIR + "/evaluate/main/01_mitofates_copy_subrk/{protein}_{replicate}.tsv"
   output:
     output_fn1 = OUTPUT_DIR + "/evaluate/main/03_mitofates_clean_subrk/{protein}_{replicate}.tsv"
   log:
