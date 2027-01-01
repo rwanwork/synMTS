@@ -23,7 +23,7 @@ do
   if [ "${myrecord[4]}" = "DeepMito" ]; then
      continue
   else
-    wget https://busca.biocomp.unibo.it/deepmito/${myrecord[4]}/getjson/ -O ${myrecord[4]}.json
+    wget https://busca.biocomp.unibo.it/deepmito/${myrecord[4]}/getjson/ -O ../Input/deepmito/${myrecord[4]}.json
   fi
 done < ../config/deepmito.tsv
 
