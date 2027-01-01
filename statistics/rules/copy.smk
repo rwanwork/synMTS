@@ -20,7 +20,8 @@
 ##  "NA" means that the output is not relevant to {gproteins}
 rule Copy_MTS:
   input:
-    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/02_rename_mts/{method}/mts.fasta"
+    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/02_rename_mts/{method}/mts.fasta",
+    input_fn2 = {HMOMENT_SOFTWARE}
   output:
     output_fn1 = OUTPUT_DIR + "/statistics/{greps}/NA/any/{replicate}/{method}/01_mts/mts.tsv"
   shell:
@@ -32,7 +33,8 @@ rule Copy_MTS:
 ##  "NA" means that the output is not relevant to {gproteins}
 rule Copy_Names:
   input:
-    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/02_rename_mts/{method}/mapping.tsv"
+    input_fn1 = OUTPUT_DIR + "/generate/{replicate}/02_rename_mts/{method}/mapping.tsv",
+    input_fn2 = {HMOMENT_SOFTWARE}
   output:
     output_fn1 = OUTPUT_DIR + "/statistics/{greps}/NA/any/{replicate}/{method}/01_mts_names/mapping.tsv"
   shell:
@@ -44,7 +46,8 @@ rule Copy_Names:
 ##  "any" means any window size
 rule Copy_MitoFates:
   input:
-    input_fn1 = OUTPUT_DIR + "/evaluate/{greps}/{gproteins}/04_mitofates_combine/mitofates.tsv"
+    input_fn1 = OUTPUT_DIR + "/evaluate/{greps}/{gproteins}/04_mitofates_combine/mitofates.tsv",
+    input_fn2 = {HMOMENT_SOFTWARE}
   output:
     output_fn1 = OUTPUT_DIR + "/statistics/{greps}/{gproteins}/any/01_mitofates_combine/mitofates.tsv"
   shell:
