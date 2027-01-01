@@ -1,4 +1,4 @@
-# Copyright 2026 Raymond Wan (rwan.work@gmail.com)
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
 #   https://github.com/rwanwork/synMTS
 #
 # This file is part of synMTS.
@@ -91,7 +91,8 @@ rule Concatenate_FASTA_MTS:
 
 rule Copy_Properties:
   input:
-    input_fn1 = OUTPUT_DIR + "/statistics/{greps}/NA/any/all/03_properties_all/all.tsv"
+    input_fn1 = OUTPUT_DIR + "/statistics/{greps}/NA/any/all/03_properties_all/all.tsv",
+    input_fn2 = {STREME_SOFTWARE}
   output:
     output_fn1 = OUTPUT_DIR + "/select/{greps}/copy/02_copy_properties/all.tsv"
   shell:

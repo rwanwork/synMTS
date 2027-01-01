@@ -1,5 +1,5 @@
 #!/usr/bin/env perl
-# Copyright 2026 Raymond Wan (rwan.work@gmail.com)
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
 #   https://github.com/rwanwork/synMTS
 #
 # This file is part of synMTS.

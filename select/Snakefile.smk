@@ -1,4 +1,4 @@
-# Copyright 2026 Raymond Wan (rwan.work@gmail.com)
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
 #   https://github.com/rwanwork/synMTS
 #
 # This file is part of synMTS.
@@ -30,21 +30,9 @@ min_version ("8.0")
 configfile: "config/config.yml"
 validate (config, schema = "config/config.schema.yml")
 
-deepmito_panda = pd.read_table (config["deepmito"], sep='\t', lineterminator='\n')
-deepmito_panda.set_index ("ID", drop=False, inplace=True)
-validate (deepmito_panda, schema="config/deepmito.schema.yml")
-
-mitofates_panda = pd.read_table (config["mitofates"], sep='\t', lineterminator='\n')
-mitofates_panda.set_index ("ID", drop=False, inplace=True)
-validate (mitofates_panda, schema="config/mitofates.schema.yml")
-
 greps_panda = pd.read_table (config["group_reps"], sep='\t', lineterminator='\n')
 greps_panda.set_index ("ID", drop=False, inplace=True)
 validate (greps_panda, schema="config/group-reps.schema.yml")
-
-gproteins_panda = pd.read_table (config["group_proteins"], sep='\t', lineterminator='\n')
-gproteins_panda.set_index ("ID", drop=False, inplace=True)
-validate (gproteins_panda, schema="config/group-proteins.schema.yml")
 
 select_order_panda = pd.read_table (config["select_order"], sep='\t', lineterminator='\n')
 select_order_panda.set_index ("Name", drop=False, inplace=True)
@@ -80,12 +68,6 @@ include:  "rules/properties.smk"
 include:  "rules/gather-paper.smk"
 
 include:  "rules/complete.smk"
-
-
-##################################
-##  Set the shell and the prefix to run before "shell" commands -- activate the conda environment
-shell.executable ("/bin/bash")
-shell.prefix ("source /opt/miniforge3/etc/profile.d/conda.sh; conda activate synmts; ")
 
 
 ##################################
