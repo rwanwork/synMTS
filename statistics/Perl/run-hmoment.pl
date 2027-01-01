@@ -10,7 +10,7 @@
 ##  University of Manchester
 ##  Manchester, UK
 ##
-##  Copyright (C) 2025, Raymond Wan, All rights reserved.
+##  Copyright (C) 2026, Raymond Wan, All rights reserved.
 #####################################################################
 
 
@@ -45,6 +45,7 @@ my $window_arg = "";
 my $aangle_arg = "";
 my $bangle_arg = "";
 my $plot_arg = "";
+my $hmoment_arg = "";
 
 ##  Data structures
 my %ids_to_seq;
@@ -98,6 +99,10 @@ $config -> define ("plot", {
   ARGCOUNT => AppConfig::ARGCOUNT_ONE,
   ARGS => "=s"
 });                        ##  Plot?  yes/no
+$config -> define ("hmoment", {
+  ARGCOUNT => AppConfig::ARGCOUNT_ONE,
+  ARGS => "=s"
+});                        ##  The command to run Hmoment
 
 ##  Process the command-line options
 $config -> getopt ();
@@ -154,6 +159,12 @@ if (!defined ($config -> get ("plot"))) {
 }
 $plot_arg = $config -> get ("plot");
 
+if (!defined ($config -> get ("hmoment"))) {
+  printf STDERR "EE\tThe command to run hmoment is required with the --hmoment option!\n";
+  exit (1);
+}
+$hmoment_arg = $config -> get ("hmoment");
+
 
 ########################################
 ##  Print out the options used
@@ -176,6 +187,7 @@ else {
 }
 
 printf STDERR "==\tRequired arguments:\n";
+printf STDERR "==\t  Path to hmoment:  %s\n", $hmoment_arg;
 printf STDERR "==\t  Mapping file:  %s\n", $mapping_fn_arg;
 printf STDERR "==\t  Sequences file:  %s\n", $sequences_fn_arg;
 printf STDERR "==\t  Output file:  %s\n", $outfile_fn_arg;
@@ -260,7 +272,7 @@ for (my $k = 0; $k < $mapping_count; $k++) {
   my $curr_outfile = $outpath.$ids[$k].".txt";
   my $curr_logfile = $outpath.$ids[$k].".log";
 
-  my @args = ("hmoment", $curr_filename, "-window", $window_arg, "-aangle", $aangle_arg, "-bangle", $bangle_arg, "-plot", $plot_arg, "-outfile", $curr_outfile);  ## , "1>&1", "2>", $curr_logfile
+  my @args = ($hmoment_arg, $curr_filename, "-window", $window_arg, "-aangle", $aangle_arg, "-bangle", $bangle_arg, "-plot", $plot_arg, "-outfile", $curr_outfile);  ## , "1>&1", "2>", $curr_logfile
   system (@args) == 0 or die "system @args failed: $?";
 }
 

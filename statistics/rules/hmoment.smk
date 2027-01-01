@@ -61,7 +61,7 @@ rule HMoment_Text:
     log_fn1 = OUTPUT_DIR + "/statistics/{greps}/NA/{window}/{replicate}/{method}/03_hmoment_txt/mts.log"
   shell:
     """
-    Perl/run-hmoment.pl --mapping {input.input_fn1} --sequences {input.input_fn2} --outfile {output.output_fn1} --window {params.window} -aangle {params.hmoment_aangle} -bangle {params.hmoment_bangle} --plot no 2>{log.log_fn1}
+    Perl/run-hmoment.pl --hmoment {HMOMENT_SOFTWARE} --mapping {input.input_fn1} --sequences {input.input_fn2} --outfile {output.output_fn1} --window {params.window} -aangle {params.hmoment_aangle} -bangle {params.hmoment_bangle} --plot no 2>{log.log_fn1}
     touch {output.output_fn1}
     """
 
@@ -76,7 +76,7 @@ rule Summarise_HMoment:
     log_fn1 = OUTPUT_DIR + "/statistics/{greps}/NA/{window}/{replicate}/{method}/04_hmoment_summary/mts.log"
   shell:
     """
-    Perl/run-summarise-hmoment.pl --mapping {input.input_fn1} --infile {input.input_fn2} --outfile {output.output_fn1} >{log.log_fn1}
+    Perl/run-summarise-hmoment.pl --mapping {input.input_fn1} --infile {input.input_fn2} --outfile {output.output_fn1} >{log.log_fn1} 2>&1
     """
 
 
