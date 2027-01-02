@@ -1,4 +1,4 @@
-# Copyright 2026 Raymond Wan (rwan.work@gmail.com)
+# Copyright 2026-2027 Raymond Wan (rwan.work@gmail.com)
 #   https://github.com/rwanwork/synMTS
 #
 # This file is part of synMTS.
@@ -33,6 +33,14 @@ validate (config, schema = "config/config.schema.yml")
 deepmito_panda = pd.read_table (config["deepmito"], sep='\t', lineterminator='\n')
 deepmito_panda.set_index ("ID", drop=False, inplace=True)
 validate (deepmito_panda, schema="config/deepmito.schema.yml")
+
+mitofates_panda = pd.read_table (config["mitofates"], sep='\t', lineterminator='\n')
+mitofates_panda.set_index ("ID", drop=False, inplace=True)
+validate (mitofates_panda, schema="config/mitofates.schema.yml")
+
+mitofates_subrk_panda = pd.read_table (config["mitofates_subrk"], sep='\t', lineterminator='\n')
+mitofates_subrk_panda.set_index ("ID", drop=False, inplace=True)
+validate (mitofates_subrk_panda, schema="config/mitofates-sub_r_k.schema.yml")
 
 greps_panda = pd.read_table (config["group_reps"], sep='\t', lineterminator='\n')
 greps_panda.set_index ("ID", drop=False, inplace=True)

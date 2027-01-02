@@ -1,0 +1,16 @@
+ID	Replicate	Protein
+1	1	atp8
+2	1	atp9
+3	1	cox2
+4	1	hac1
+5	1	mmf1
+6	2	atp8
+7	2	atp9
+8	2	cox2
+9	2	hac1
+10	2	mmf1
+11	3	atp8
+12	3	atp9
+13	3	cox2
+14	3	hac1
+15	3	mmf1
